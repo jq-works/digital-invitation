@@ -7,9 +7,6 @@ import {
   Settings,
   Send,
   BookOpen,
-  Inbox,
-  Gift,
-  Diamond,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
@@ -68,8 +65,8 @@ export function AppSidebar() {
                     tooltip={item.title}
                     className={cn(
                       "h-12 px-4 hover:bg-[#FF683C]/10 hover:text-[#FF683C] transition-colors",
-                      "group-data-[collapsible=icon]:!h-12 group-data-[collapsible=icon]:!w-12 group-data-[collapsible=icon]:!p-0 group-data-[collapsible=icon]:!mx-auto",
-                      "[&_svg]:!size-6 group-data-[collapsible=icon]:[&_svg]:!size-7",
+                      "group-data-[collapsible=icon]:h-12! group-data-[collapsible=icon]:w-12! group-data-[collapsible=icon]:p-0! group-data-[collapsible=icon]:mx-auto!",
+                      "[&_svg]:size-6! group-data-[collapsible=icon]:[&_svg]:size-7!",
                       isActive ? "bg-[#FF683C]/10 text-[#FF683C]" : "text-[#2E3F57]"
                     )}
                   >
