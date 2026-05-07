@@ -1,67 +1,132 @@
-import * as React from "react"
-import { cva, type VariantProps } from "class-variance-authority"
-import { Slot } from "radix-ui"
+"use client";
 
-import { cn } from "@/lib/utils"
+import { ButtonHTMLAttributes, ReactNode } from "react";
+import { Loader2 } from "lucide-react";
 
-const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-  {
-    variants: {
-      variant: {
-        default: "bg-primary text-primary-foreground [a]:hover:bg-primary/80",
-        outline:
-          "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
-        secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary/80 aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
-        ghost:
-          "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
-        destructive:
-          "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
-        link: "text-primary underline-offset-4 hover:underline",
-      },
-      size: {
-        default:
-          "h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
-        xs: "h-6 gap-1 rounded-[min(var(--radius-md),10px)] px-2 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
-        sm: "h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
-        lg: "h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
-        icon: "size-8",
-        "icon-xs":
-          "size-6 rounded-[min(var(--radius-md),10px)] in-data-[slot=button-group]:rounded-lg [&_svg:not([class*='size-'])]:size-3",
-        "icon-sm":
-          "size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
-        "icon-lg": "size-9",
-      },
-    },
-    defaultVariants: {
-      variant: "default",
-      size: "default",
-    },
-  }
-)
+// ─── Types ───────────────────────────────────────────────────────────────────
 
-function Button({
-  className,
-  variant = "default",
-  size = "default",
-  asChild = false,
-  ...props
-}: React.ComponentProps<"button"> &
-  VariantProps<typeof buttonVariants> & {
-    asChild?: boolean
-  }) {
-  const Comp = asChild ? Slot.Root : "button"
+type Variant = "primary" | "secondary" | "outline" | "ghost" | "danger";
+type Size = "xs" | "sm" | "md" | "lg" | "xl";
 
-  return (
-    <Comp
-      data-slot="button"
-      data-variant={variant}
-      data-size={size}
-      className={cn(buttonVariants({ variant, size, className }))}
-      {...props}
-    />
-  )
+interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  /** Gaya visual tombol */
+  variant?: Variant;
+  /** Ukuran tombol */
+  size?: Size;
+  /** Tampilkan spinner loading dan nonaktifkan interaksi */
+  loading?: boolean;
+  /** Icon di sebelah kiri label */
+  leftIcon?: ReactNode;
+  /** Icon di sebelah kanan label */
+  rightIcon?: ReactNode;
+  /** Tombol memenuhi lebar parent */
+  fullWidth?: boolean;
+  /** Hanya tampilkan icon (square/rounded pill) */
+  iconOnly?: boolean;
+  children?: ReactNode;
 }
 
-export { Button, buttonVariants }
+// ─── Style Maps ──────────────────────────────────────────────────────────────
+
+const variantStyles: Record<Variant, string> = {
+  primary:
+    "bg-orange-500 text-white shadow-sm shadow-orange-200 hover:bg-orange-600 active:bg-orange-700 focus-visible:ring-orange-400",
+  secondary:
+    "bg-gray-100 text-gray-800 hover:bg-gray-200 active:bg-gray-300 focus-visible:ring-gray-400",
+  outline:
+    "border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 active:bg-gray-100 focus-visible:ring-gray-400",
+  ghost:
+    "bg-transparent text-gray-600 hover:bg-gray-100 active:bg-gray-200 focus-visible:ring-gray-400",
+  danger:
+    "bg-red-500 text-white shadow-sm shadow-red-200 hover:bg-red-600 active:bg-red-700 focus-visible:ring-red-400",
+};
+
+const sizeStyles: Record<Size, string> = {
+  xs: "h-7 px-2.5 text-xs gap-1 rounded-md",
+  sm: "h-8 px-3 text-sm gap-1.5 rounded-lg",
+  md: "h-10 px-4 text-sm gap-2 rounded-lg",
+  lg: "h-11 px-5 text-base gap-2 rounded-xl",
+  xl: "h-12 px-6 text-base gap-2.5 rounded-xl",
+};
+
+const iconOnlySizeStyles: Record<Size, string> = {
+  xs: "h-7 w-7 rounded-md",
+  sm: "h-8 w-8 rounded-lg",
+  md: "h-10 w-10 rounded-lg",
+  lg: "h-11 w-11 rounded-xl",
+  xl: "h-12 w-12 rounded-xl",
+};
+
+const loaderSizeStyles: Record<Size, number> = {
+  xs: 12,
+  sm: 14,
+  md: 16,
+  lg: 18,
+  xl: 20,
+};
+
+// ─── Component ───────────────────────────────────────────────────────────────
+
+export default function Button({
+  variant = "primary",
+  size = "md",
+  loading = false,
+  leftIcon,
+  rightIcon,
+  fullWidth = false,
+  iconOnly = false,
+  children,
+  disabled,
+  className = "",
+  type = "button",
+  ...props
+}: ButtonProps) {
+  const isDisabled = disabled || loading;
+
+  const baseStyles =
+    "inline-flex items-center justify-center font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed select-none";
+
+  const sizeClass = iconOnly
+    ? iconOnlySizeStyles[size]
+    : sizeStyles[size];
+
+  const classes = [
+    baseStyles,
+    variantStyles[variant],
+    sizeClass,
+    fullWidth ? "w-full" : "",
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  return (
+    <button type={type} disabled={isDisabled} className={classes} {...props}>
+      {/* Loading spinner */}
+      {loading && (
+        <Loader2
+          size={loaderSizeStyles[size]}
+          className="animate-spin shrink-0"
+        />
+      )}
+
+      {/* Left icon (hidden when loading) */}
+      {!loading && leftIcon && (
+        <span className="shrink-0">{leftIcon}</span>
+      )}
+
+      {/* Label */}
+      {!iconOnly && children && (
+        <span className={loading ? "opacity-70" : ""}>{children}</span>
+      )}
+
+      {/* Icon only (no loading) */}
+      {iconOnly && !loading && children}
+
+      {/* Right icon (hidden when loading) */}
+      {!loading && rightIcon && (
+        <span className="flex-shrink-0">{rightIcon}</span>
+      )}
+    </button>
+  );
+}

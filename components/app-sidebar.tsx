@@ -91,6 +91,7 @@ export function AppSidebar() {
                 </SidebarMenuItem>
               );
             })}
+      
           </SidebarMenu>
         </SidebarGroup>
       </SidebarContent>
