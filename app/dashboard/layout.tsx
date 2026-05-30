@@ -9,12 +9,25 @@ export default function DashboardLayout({
 }) {
   return (
     <NavProvider>
-      <div className="flex min-h-screen bg-gray-50">
+      {/* Outer shell: full viewport, no scroll on body */}
+      <div className="flex h-screen overflow-hidden bg-gray-50">
+
+        {/* Sidebar — sticky kiri, full tinggi, tidak ikut scroll */}
         <Sidebar />
-        <div className="flex flex-col flex-1 min-w-0">
+
+        {/* Right column: topbar sticky + scrollable content */}
+        <div className="flex flex-col flex-1 min-w-0 overflow-hidden">
+          {/* Topbar sticky di atas */}
           <Topbar />
-          <main className="flex-1 p-6">{children}</main>
+
+          {/* Konten yang bisa di-scroll */}
+          <main className="flex-1 overflow-y-auto">
+            <div className="p-6">
+              {children}
+            </div>
+          </main>
         </div>
+
       </div>
     </NavProvider>
   );

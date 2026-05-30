@@ -6,8 +6,14 @@ import Image from "next/image";
 // Logo icon inline
 const LogoIcon = () => (
   <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <rect x="2" y="4" width="20" height="16" rx="3" />
-    <path d="M2 7l10 7 10-7" />
+    {/* Kalender (OurBigDay) */}
+    <rect x="3" y="4" width="18" height="16" rx="3" />
+    <path d="M16 2v4" />
+    <path d="M8 2v4" />
+    <path d="M3 9h18" />
+    
+    {/* Hari Spesial (Tanda Hati) */}
+    <path d="M12 18.5s-5-2.7-5-5.7c0-1.5 1-2.5 2.5-2.5 1 0 1.8.6 2.5 1.5.7-.9 1.5-1.5 2.5-1.5 1.5 0 2.5 1 2.5 2.5 0 3-5 5.7-5 5.7z" fill="white" />
   </svg>
 );
 
@@ -28,7 +34,7 @@ export default function AuthLayout({ children }: AuthLayoutProps) {
             <LogoIcon />
           </div>
           <span className="text-2xl font-bold tracking-wide text-gray-900">
-            MOVITE
+            OURBIGDAY
           </span>
         </div>
 
@@ -40,7 +46,7 @@ export default function AuthLayout({ children }: AuthLayoutProps) {
         <div className="relative z-10 flex flex-col items-center gap-6 px-12 text-center">
           <Image
             src="/images/auth-illustration.svg"
-            alt="Movite illustration"
+            alt="OurBigDay illustration"
             width={380}
             height={380}
             priority

@@ -1,14 +1,22 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Home, Settings, Users, Mail, BookOpen, Plus } from "lucide-react";
 import { useNav, navItems } from "./NavContext";
 import type { LucideIcon } from "lucide-react";
 
-// ── Logo Icon (brand mark, tetap custom SVG) ──────────
+// ── Logo Icon ──────────────────────────────────────────
 const LogoIcon = () => (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <rect x="2" y="4" width="20" height="16" rx="3" />
-    <path d="M2 7l10 7 10-7" />
+    {/* Kalender (OurBigDay) */}
+    <rect x="3" y="4" width="18" height="16" rx="3" />
+    <path d="M16 2v4" />
+    <path d="M8 2v4" />
+    <path d="M3 9h18" />
+    
+    {/* Hari Spesial (Tanda Hati) */}
+    <path d="M12 18.5s-5-2.7-5-5.7c0-1.5 1-2.5 2.5-2.5 1 0 1.8.6 2.5 1.5.7-.9 1.5-1.5 2.5-1.5 1.5 0 2.5 1 2.5 2.5 0 3-5 5.7-5 5.7z" fill="white" />
   </svg>
 );
 
@@ -22,13 +30,20 @@ const iconMap: Record<string, LucideIcon> = {
 };
 
 export default function Sidebar() {
-  const { active, setActive, collapsed } = useNav();
+  const { collapsed } = useNav();
+  const pathname = usePathname();
+
+  // Determine active item based on current URL
+  const isActive = (href: string) => {
+    if (href === "/dashboard") return pathname === "/dashboard";
+    return pathname.startsWith(href);
+  };
 
   return (
     <aside
       className={`
-        relative min-h-screen bg-white border-r border-gray-100 flex flex-col py-6 shadow-sm
-        transition-all duration-300 ease-in-out
+        h-full bg-white border-r border-gray-100 flex flex-col py-6 shadow-sm overflow-y-auto
+        transition-all duration-300 ease-in-out shrink-0
         ${collapsed ? "w-20 px-3" : "w-64 px-4"}
       `}
     >
@@ -44,24 +59,24 @@ export default function Sidebar() {
             ${collapsed ? "w-0 opacity-0" : "w-auto opacity-100"}
           `}
         >
-          MOVITE
+          OURBIGDAY
         </span>
       </div>
 
       {/* Navigation */}
       <nav className="flex flex-col gap-1 flex-1">
-        {navItems.map(({ id, label }) => {
+        {navItems.map(({ id, label, href }) => {
           const Icon = iconMap[id];
-          const isActive = active === id;
+          const active = isActive(href);
           return (
             <div key={id} className="relative group">
-              <button
-                onClick={() => setActive(id)}
+              <Link
+                href={href}
                 className={`
                   flex items-center py-3 rounded-xl text-sm font-medium
-                  transition-all duration-200 w-full cursor-pointer
+                  transition-all duration-200 w-full
                   ${collapsed ? "justify-center px-0" : "gap-3 px-4"}
-                  ${isActive
+                  ${active
                     ? "bg-orange-50 text-orange-500"
                     : "text-gray-500 hover:bg-gray-50 hover:text-gray-700"
                   }
@@ -70,8 +85,8 @@ export default function Sidebar() {
                 <span className="min-w-[20px] flex justify-center">
                   <Icon
                     size={20}
-                    className={isActive ? "text-orange-500" : "text-gray-400"}
-                    strokeWidth={isActive ? 2.5 : 2}
+                    className={active ? "text-orange-500" : "text-gray-400"}
+                    strokeWidth={active ? 2.5 : 2}
                   />
                 </span>
                 <span
@@ -82,7 +97,7 @@ export default function Sidebar() {
                 >
                   {label}
                 </span>
-              </button>
+              </Link>
 
               {/* Tooltip saat collapsed */}
               {collapsed && (
@@ -106,7 +121,7 @@ export default function Sidebar() {
       <div className="mt-4">
         {collapsed ? (
           <div className="relative group flex justify-center">
-            <button className="
+            <Link href="/create-event" className="
               w-11 h-11 flex items-center justify-center
               bg-orange-500 hover:bg-orange-600 active:bg-orange-700
               text-white rounded-xl
@@ -116,7 +131,7 @@ export default function Sidebar() {
               cursor-pointer
             ">
               <Plus size={18} />
-            </button>
+            </Link>
             <div className="
               absolute left-full top-1/2 -translate-y-1/2 ml-3
               bg-gray-800 text-white text-xs font-medium
@@ -129,7 +144,7 @@ export default function Sidebar() {
             </div>
           </div>
         ) : (
-          <button className="
+          <Link href="/create-event" className="
             w-full flex items-center justify-center gap-2
             bg-orange-500 hover:bg-orange-600 active:bg-orange-700
             text-white text-sm font-semibold
@@ -141,7 +156,7 @@ export default function Sidebar() {
           ">
             <Plus size={18} />
             <span>Buat Acara Baru</span>
-          </button>
+          </Link>
         )}
       </div>
     </aside>

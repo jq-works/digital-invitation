@@ -1,6 +1,6 @@
-# 🎨 Movite — UI/UX Design System
+# 🎨 OurBigDay — UI/UX Design System
 
-Panduan lengkap desain sistem untuk produk **Movite** (platform undangan digital).  
+Panduan lengkap desain sistem untuk produk **OurBigDay** (platform undangan digital).  
 Dokumen ini menjadi referensi tunggal (*single source of truth*) untuk semua komponen, token, pola interaksi, dan keputusan desain ke depan.
 
 ---
@@ -9,7 +9,7 @@ Dokumen ini menjadi referensi tunggal (*single source of truth*) untuk semua kom
 
 > **"Clean, Warm, Purposeful"**
 
-Movite menggunakan pendekatan desain **minimal-modern** dengan sentuhan hangat dari palet oranye. Setiap elemen dirancang untuk:
+OurBigDay menggunakan pendekatan desain **minimal-modern** dengan sentuhan hangat dari palet oranye. Setiap elemen dirancang untuk:
 
 - **Bersih** — tidak ada elemen dekoratif yang tidak perlu
 - **Hangat** — oranye sebagai warna utama menciptakan kesan ramah dan festive sesuai konteks undangan
@@ -70,7 +70,7 @@ shadow-lg shadow-orange-300   → hover
 font-family: 'Poppins', sans-serif;
 ```
 
-Poppins dipilih karena karakter geometrisnya yang bersih, terasa modern namun tetap bersahabat — sesuai tone Movite.
+Poppins dipilih karena karakter geometrisnya yang bersih, terasa modern namun tetap bersahabat — sesuai tone OurBigDay.
 
 > **Cara load di Next.js:**
 > ```tsx
@@ -83,7 +83,7 @@ Poppins dipilih karena karakter geometrisnya yang bersih, terasa modern namun te
 
 | Level | Size | Weight | Tailwind | Penggunaan |
 |-------|------|--------|----------|------------|
-| Logo | `20px` | 700 | `text-xl font-bold` | Brand name "MOVITE" |
+| Logo | `20px` | 700 | `text-xl font-bold` | Brand name "OURBIGDAY" |
 | Heading | `16px` | 600 | `text-base font-semibold` | Judul halaman |
 | Body | `14px` | 500 | `text-sm font-medium` | Nav label, konten |
 | Caption | `12px` | 600 | `text-xs font-semibold` | Badge, label status |
@@ -93,7 +93,7 @@ Poppins dipilih karena karakter geometrisnya yang bersih, terasa modern namun te
 ### Tracking & Leading
 
 ```
-tracking-wide   → digunakan pada logo MOVITE
+tracking-wide   → digunakan pada logo OURBIGDAY
 leading-tight   → digunakan pada teks dua baris (nama + role)
 ```
 
@@ -131,7 +131,7 @@ Seluruh spacing menggunakan kelipatan **4px** (Tailwind default).
 
 ## 🔲 Border Radius
 
-Movite menggunakan **rounded-xl** sebagai radius standar, menciptakan tampilan yang modern tanpa terlalu "bubbly".
+OurBigDay menggunakan **rounded-xl** sebagai radius standar, menciptakan tampilan yang modern tanpa terlalu "bubbly".
 
 | Level | Tailwind | px | Penggunaan |
 |-------|----------|----|------------|
@@ -208,7 +208,7 @@ transition-opacity duration-200
 ```
 <aside>
   ├── [Toggle Button]        ← kolaps/ekspand, posisi absolute -right-3.5
-  ├── [Logo Area]            ← icon + teks "MOVITE"
+  ├── [Logo Area]            ← icon + teks "OURBIGDAY"
   ├── <nav>
   │   └── [NavItem] × n     ← icon + label + tooltip (collapsed)
   └── [CTA Button]           ← full / icon-only (collapsed)
@@ -424,5 +424,5 @@ Saat membuat komponen baru, ikuti checklist ini:
 
 ---
 
-*Dokumen ini dibuat berdasarkan implementasi Sidebar & Topbar Movite v1.0*
+*Dokumen ini dibuat berdasarkan implementasi Sidebar & Topbar OurBigDay v1.0*
 *Update dokumen ini setiap kali ada keputusan desain baru yang disepakati.*

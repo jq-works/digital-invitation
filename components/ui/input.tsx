@@ -1,37 +1,31 @@
-"use client";
+import * as React from "react";
+import { cn } from "@/lib/utils";
 
-import { forwardRef, InputHTMLAttributes } from "react";
-
-interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;
   error?: string;
   rightElement?: React.ReactNode;
 }
 
-const Input = forwardRef<HTMLInputElement, InputProps>(
-  ({ label, error, rightElement, className = "", ...props }, ref) => {
+const Input = React.forwardRef<HTMLInputElement, InputProps>(
+  ({ className, type, label, error, rightElement, ...props }, ref) => {
     return (
       <div className="flex flex-col gap-1.5 w-full">
         {label && (
-          <label className="text-xs font-semibold text-gray-600">
+          <label className="text-xs font-semibold text-gray-600 select-none">
             {label}
           </label>
         )}
         <div className="relative">
           <input
+            type={type}
             ref={ref}
-            className={`
-              w-full px-3 py-2.5 rounded-lg text-sm font-medium
-              bg-white border border-gray-200
-              text-gray-800 placeholder:text-gray-300
-              outline-none
-              transition-all duration-200
-              focus:border-orange-400 focus:ring-2 focus:ring-orange-100
-              hover:border-gray-300
-              ${error ? "border-red-400 focus:border-red-400 focus:ring-red-100" : ""}
-              ${rightElement ? "pr-10" : ""}
-              ${className}
-            `}
+            className={cn(
+              "flex w-full px-3.5 py-2.5 rounded-xl text-sm font-medium bg-white border border-gray-200 text-gray-800 placeholder:text-gray-300 outline-none transition-all duration-200 focus:border-orange-400 focus:ring-2 focus:ring-orange-100 hover:border-gray-300 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:cursor-not-allowed disabled:opacity-50",
+              error && "border-red-400 focus:border-red-400 focus:ring-red-100",
+              rightElement && "pr-10",
+              className
+            )}
             {...props}
           />
           {rightElement && (
@@ -47,6 +41,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     );
   }
 );
-
 Input.displayName = "Input";
+
+export { Input };
 export default Input;

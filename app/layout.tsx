@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Movite — Undangan Digital",
+  title: "OurBigDay — Undangan Digital",
   description: "Buat dan kirim undangan digital yang berkesan",
 };
 

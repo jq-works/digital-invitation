@@ -1,63 +1,92 @@
 "use client";
 
-import { ButtonHTMLAttributes, ReactNode } from "react";
+import * as React from "react";
+import { Slot } from "@radix-ui/react-slot";
+import { cva, type VariantProps } from "class-variance-authority";
+import { Loader2 } from "lucide-react";
+import { cn } from "@/lib/utils";
 
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "outline" | "ghost";
-  size?: "sm" | "md" | "lg";
+const buttonVariants = cva(
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 cursor-pointer",
+  {
+    variants: {
+      variant: {
+        primary:
+          "bg-orange-500 text-white shadow-md shadow-orange-200 hover:bg-orange-600 hover:shadow-lg hover:shadow-orange-300 active:bg-orange-700",
+        outline:
+          "border border-gray-200 bg-white text-gray-700 shadow-sm hover:bg-gray-50 hover:border-gray-300",
+        ghost: "text-gray-500 hover:bg-gray-50 hover:text-gray-700",
+        // Standard shadcn variants for compatibility/future use
+        default:
+          "bg-orange-500 text-white shadow-md shadow-orange-200 hover:bg-orange-600 hover:shadow-lg hover:shadow-orange-300 active:bg-orange-700",
+        destructive:
+          "bg-red-500 text-white shadow-md shadow-red-200 hover:bg-red-600 active:bg-red-700",
+        secondary:
+          "bg-gray-100 text-gray-950 hover:bg-gray-200",
+        link: "text-orange-500 underline-offset-4 hover:underline",
+      },
+      size: {
+        sm: "text-xs px-3.5 py-2",
+        md: "text-sm px-4 py-2.5",
+        lg: "text-sm px-5 py-3 w-full",
+        // Standard shadcn sizes for compatibility
+        default: "text-sm px-4 py-2.5",
+        icon: "h-10 w-10",
+      },
+    },
+    defaultVariants: {
+      variant: "primary",
+      size: "md",
+    },
+  }
+);
+
+export interface ButtonProps
+  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+    VariantProps<typeof buttonVariants> {
+  asChild?: boolean;
   loading?: boolean;
-  icon?: ReactNode;
-  children: ReactNode;
+  icon?: React.ReactNode;
+  fullWidth?: boolean;
 }
 
-export default function Button({
-  variant = "primary",
-  size = "md",
-  loading = false,
-  icon,
-  children,
-  className = "",
-  disabled,
-  ...props
-}: ButtonProps) {
-  const base =
-    "inline-flex items-center justify-center gap-2 font-semibold rounded-lg cursor-pointer transition-all duration-200 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed";
+const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
+  (
+    {
+      className,
+      variant,
+      size,
+      asChild = false,
+      loading = false,
+      icon,
+      fullWidth = false,
+      children,
+      ...props
+    },
+    ref
+  ) => {
+    const Comp = asChild ? Slot : "button";
+    return (
+      <Comp
+        className={cn(
+          buttonVariants({ variant, size, className }),
+          fullWidth && "w-full"
+        )}
+        ref={ref}
+        disabled={props.disabled || loading}
+        {...props}
+      >
+        {loading ? (
+          <Loader2 className="animate-spin" size={16} strokeWidth={2.5} />
+        ) : (
+          icon
+        )}
+        {children}
+      </Comp>
+    );
+  }
+);
+Button.displayName = "Button";
 
-  const variants = {
-    primary:
-      "bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white shadow-md shadow-orange-200 hover:shadow-lg hover:shadow-orange-300",
-    outline:
-      "bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 hover:border-gray-300 shadow-sm",
-    ghost:
-      "bg-transparent text-gray-500 hover:bg-gray-50 hover:text-gray-700",
-  };
-
-  const sizes = {
-    sm: "text-xs px-3.5 py-2",
-    md: "text-sm px-4 py-2.5",
-    lg: "text-sm px-5 py-3 w-full",
-  };
-
-  return (
-    <button
-      className={`${base} ${variants[variant]} ${sizes[size]} ${className}`}
-      disabled={disabled || loading}
-      {...props}
-    >
-      {loading ? (
-        <svg
-          className="animate-spin w-4 h-4"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-        >
-          <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
-        </svg>
-      ) : (
-        icon
-      )}
-      {children}
-    </button>
-  );
-}
+export { Button, buttonVariants };
+export default Button;

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import {
   PanelLeft, Globe, Copy, Check, ExternalLink,
   ChevronDown, LogOut, User, Home,
@@ -8,15 +9,19 @@ import {
 import { useNav, navItems } from "./NavContext";
 
 export default function Topbar() {
-  const { active, collapsed, toggleCollapsed } = useNav();
+  const { collapsed, toggleCollapsed } = useNav();
+  const pathname = usePathname();
   const [published, setPublished] = useState(false);
   const [copied, setCopied] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  const invitationUrl = "movite.id/undangan/budi-sinta-2025";
+  const invitationUrl = "ourbigday.id/undangan/budi-sinta-2025";
 
-  const currentNav = navItems.find((n) => n.id === active);
+  const currentNav = navItems.find((n) => {
+    if (n.href === "/dashboard") return pathname === "/dashboard";
+    return pathname.startsWith(n.href);
+  });
   const breadcrumb = currentNav?.breadcrumb;
 
   const handleCopy = () => {
@@ -119,7 +124,7 @@ export default function Topbar() {
             <div className="absolute right-0 top-full mt-2 w-48 bg-white border border-gray-100 rounded-2xl shadow-xl shadow-gray-200/60 py-1.5 z-50">
               <div className="px-4 py-2.5 border-b border-gray-100 mb-1">
                 <p className="text-xs font-semibold text-gray-800">Budi Santoso</p>
-                <p className="text-[11px] text-gray-400 mt-0.5">budi@movite.id</p>
+                <p className="text-[11px] text-gray-400 mt-0.5">budi@ourbigday.id</p>
               </div>
               <button className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-gray-600 hover:bg-gray-50 hover:text-gray-800 transition-colors duration-150 cursor-pointer">
                 <User size={15} className="text-gray-400" />
